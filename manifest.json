@@ -1,5 +1,5 @@
 {
-  "collection": "2026.11.26",
+  "collection": "2026.12.03",
   "profiles": [
     {
       "class_name": "Paladin",
@@ -52,19 +52,19 @@
     {
       "class_name": "Hunter",
       "name": "Forever Hunter - Beast Mastery WASD 1-60",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "path": "forever/custom/3_beast_mastery_wasd.yaml"
     },
     {
       "class_name": "Hunter",
       "name": "Forever Hunter - Marksmanship WASD 1-60",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "path": "forever/custom/3_marksmanship_wasd.yaml"
     },
     {
       "class_name": "Hunter",
       "name": "Forever Hunter - Survival WASD 1-60",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "path": "forever/custom/3_survival_wasd.yaml"
     },
     {
@@ -256,12 +256,12 @@
     {
       "path": "README.md",
       "bytes": 1829,
-      "sha256": "37f863ddb9c0716d96701a0fdfb202c79d426b5f8585a7f017a1998f8c673c71"
+      "sha256": "59ae0759d765371127ef6f4ed16975b091bae3eb037d59347334941a79b47185"
     },
     {
       "path": "docs/classes.md",
-      "bytes": 15340,
-      "sha256": "ec6eb2300c2b1413d6cf73c612920a85e8e2f067fb11258975ee8605640b526a"
+      "bytes": 15923,
+      "sha256": "fcb8c2d47f84304369f3f788b5405fae941d9a92dd418ae5c12e5d5be2da46ca"
     },
     {
       "path": "docs/mage-leveling.md",
@@ -270,8 +270,8 @@
     },
     {
       "path": "docs/release-notes.md",
-      "bytes": 7861,
-      "sha256": "c8643bc1580f803617d374bcbc7123857d487bf47864b198d563d38f053c0eea"
+      "bytes": 8284,
+      "sha256": "862e6a5c73bc410dc91af6dc7993cc70ed80fc3388736cf277277938adf9788d"
     },
     {
       "path": "docs/shaman-bindings.md",
@@ -345,18 +345,18 @@
     },
     {
       "path": "forever/custom/3_beast_mastery_wasd.yaml",
-      "bytes": 40448,
-      "sha256": "b2433075e602fdaa7e0dc5267985bd92fd1be2465b8c18fd357f143a7e888852"
+      "bytes": 41755,
+      "sha256": "b14c98dfb1f7541e9b7ffc1ca4519df81b8ce55767239da5b0b1226de25ca274"
     },
     {
       "path": "forever/custom/3_marksmanship_wasd.yaml",
-      "bytes": 40446,
-      "sha256": "d3051b6b25df282632c9e2aa301c7ab94882a818424626e7e2d5d8272df542f3"
+      "bytes": 41753,
+      "sha256": "04c337098c0a6eff67cee0a5f9c7d1496a63702b5c0952901a6c2ef15c56e1b1"
     },
     {
       "path": "forever/custom/3_survival_wasd.yaml",
-      "bytes": 40438,
-      "sha256": "d842e6491ea77d7b24961d4a659f926975cb8a75afcb4052eb0d25d755c57aee"
+      "bytes": 41745,
+      "sha256": "c017f1f4af5ad93cc2ef2bff114d89c08e87c936d7dc636594ac587f755d3dcb"
     },
     {
       "path": "forever/custom/7_elemental_leveling.yaml",

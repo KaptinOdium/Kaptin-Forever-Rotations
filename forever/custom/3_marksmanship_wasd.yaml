@@ -1,7 +1,7 @@
 # Forever only. Offline decision checks do not establish live key delivery.
 spec: 3
 name: Forever Hunter - Marksmanship WASD 1-60
-version: 1.0.12
+version: 1.0.13
 author: Kaptin
 date: '2026-11-26'
 patch: Classic Forever
@@ -351,6 +351,11 @@ config:
       value: 1
     - label: Beast (melee)
       value: 2
+  cheetah_ooc:
+    section: Buffs
+    type: checkbox
+    label: Use Aspect of the Cheetah out of combat
+    default: false
   trueshot:
     section: Buffs
     type: checkbox
@@ -360,8 +365,9 @@ config:
     section: Buffs
     type: note
     label: Stable aspect preference
-    text: Any learned rank of Hawk or Beast keeps your preference. Monkey is the early-level fallback until you learn your preferred aspect. Cheetah and
-      Pack stay active between fights.
+    text: Any learned rank of Hawk or Beast keeps your preference. Monkey is the early-level fallback until you learn your preferred aspect. With aspect
+      maintenance on, enable the Cheetah option and bind Cheetah to use it between fights. An active Pack is preserved. The profile returns to your combat
+      aspect on engagement or before a pull you have enabled.
   melee:
     section: Melee
     type: checkbox
@@ -377,6 +383,11 @@ config:
     type: checkbox
     label: Wing Clip an engaged enemy chasing you
     default: false
+  disengage:
+    section: Control
+    type: checkbox
+    label: Disengage in melee when an enemy is attacking you and your pet is alive
+    default: true
   concussive:
     section: Control
     type: checkbox
@@ -413,9 +424,11 @@ config:
     section: Control
     type: note
     label: Control is not a guaranteed interrupt
-    text: Intimidation requires the pet already targeting your selected enemy; the stun arrives on a pet attack. Scatter is opt-in, caster-only and checks
-      known breakable CC / damage-over-time effects. Scatter waits while your pet targets the selected enemy, including for mouseover/focus. A pet attacking
-      a different enemy and other players can still break it. Bosses are excluded. Traps and Tranquilizing Shot remain manual.
+    text: Disengage lowers threat on the selected creature when you are tanking it in melee with a living pet. During an enemy cast or channel, its spell
+      must also target you. Bind the ordinary Disengage key. Intimidation requires the pet already targeting your selected enemy; the stun arrives on a
+      pet attack. Scatter is opt-in, caster-only and checks known breakable CC / damage-over-time effects. Scatter waits while your pet targets the selected
+      enemy, including for mouseover/focus. A pet attacking a different enemy and other players can still break it. Bosses are excluded. Traps and Tranquilizing
+      Shot remain manual.
   health_potion:
     section: Defense
     type: checkbox
@@ -473,8 +486,8 @@ config:
     label: When to spend offensive cooldowns
     text: Use the estimated time left for enemies fighting your group. Simia uses the boss estimate when it sees an engaged boss. If the pull estimate is
       unavailable or the option is off, use the selected target estimate. A selected boss qualifies immediately. Both abilities require Burst. Bestial Wrath
-      needs your pet in melee of the selected enemy. Rapid Fire is off by default. Readiness, Feign Death, Disengage, traps and Volley remain manual. Feign
-      Death pauses the profile until you end it yourself.
+      needs your pet in melee of the selected enemy. Rapid Fire is off by default. Readiness, Feign Death, traps and Volley remain manual. Feign Death pauses
+      the profile until you end it yourself.
   multi:
     section: AoE
     type: checkbox
@@ -524,7 +537,8 @@ variables:
   mend_channel: (player.casting.spell_id=136|player.casting.spell_id=3111|player.casting.spell_id=3661|player.casting.spell_id=3662|player.casting.spell_id=13542|player.casting.spell_id=13543|player.casting.spell_id=13544)
   shot_cast: (player.casting.spell_id=19434|player.casting.spell_id=20900|player.casting.spell_id=20901|player.casting.spell_id=20902|player.casting.spell_id=20903|player.casting.spell_id=20904|player.casting.spell_id=1310687|player.casting.spell_id=1310785|player.casting.spell_id=1310786|player.casting.spell_id=2643)
   travel_aspect: buff.aspect_of_the_cheetah.up.any|buff.5118.up.any|buff.aspect_of_the_pack.up.any|buff.13159.up.any
-  aspect_window: config.aspects&(var.fighting|!var.travel_aspect)
+  aspect_combat: var.fighting|(config.cheetah_ooc&config.damage&var.can_attack)
+  aspect_window: config.aspects&(var.aspect_combat|!var.travel_aspect)
   hover_engaged: mouseover.exists&mouseover.alive&mouseover.enemy&mouseover.attackable&mouseover.combat&(mouseover.targeting_party|mouseover.threat>=0)
   focus_engaged: focus.exists&focus.alive&focus.enemy&focus.attackable&focus.combat&(focus.targeting_party|focus.threat>=0)
   cluster_cc: cluster.debuff.polymorph.count.any>0|cluster.debuff.sap.count.any>0|cluster.debuff.gouge.count.any>0|cluster.debuff.blind.count.any>0|cluster.debuff.freezing_trap.count.any>0|cluster.debuff.hibernate.count.any>0|cluster.debuff.repentance.count.any>0|cluster.debuff.seduction.count.any>0|cluster.debuff.banish.count.any>0|cluster.debuff.fear.count.any>0|cluster.debuff.scatter_shot.count.any>0|cluster.debuff.shackle_undead.count.any>0|cluster.debuff.scare_beast.count.any>0|cluster.debuff.psychic_scream.count.any>0|cluster.debuff.intimidating_shout.count.any>0|cluster.debuff.howl_of_terror.count.any>0|cluster.debuff.turn_undead.count.any>0
@@ -555,6 +569,7 @@ lists:
   - return,if=player.casting|player.channeling
   - auto_shot.retarget_stop,range_check=none,ignore_usable=true,ignore_queue=true,if=var.retarget_needed&var.attacks_active
   - target_enemy,delay=200,off_gcd=true,if=var.retarget_needed&!var.attacks_active
+  - disengage,if=config.disengage&config.damage&player.combat&pet.alive&var.engaged&!var.protected_target&!target.player&target.in_melee&target.threat>=2&(!(target.casting|target.channeling)|target.casting.targeting_me)
   - call_action_list,name=pet_care
   - call_action_list,name=buffs
   - call_action_list,name=controls
@@ -579,6 +594,7 @@ lists:
   - call_pet,range_check=none,if=config.use_pet&config.call_pet&!var.fighting&!pet.exists&!pet.dead&!pet.unavailable
   - mend_pet,range_check=none,if=config.use_pet&config.mend&pet.alive&pet.range<=20&!player.moving&((!var.fighting&pet.health.pct<config.mend_idle_hp)|(var.fighting&pet.health.pct<config.mend_hp&player.health.pct>=config.mend_self_hp&!var.melee_pressure))
   buffs:
+  - aspect_of_the_cheetah,range_check=none,if=config.aspects&config.cheetah_ooc&!var.aspect_combat&!var.travel_aspect&(action.aspect_of_the_cheetah.cost=0|(mana>=action.aspect_of_the_cheetah.cost+var.mana_budget&(!config.mana_recovery|mana>=action.aspect_of_the_cheetah.cost+var.mend_reserve+var.cooldown_reserve|mana>=mana.max)))
   - aspect_of_the_beast,range_check=none,if=var.aspect_window&config.aspect=2&var.beast_learned&!var.beast_active&(!config.mana_recovery|!var.fighting|var.travel_aspect|(action.aspect_of_the_beast.cost=0|(!var.low_mana&mana>=action.aspect_of_the_beast.cost+var.mana_budget&(!config.mana_recovery|mana>=action.aspect_of_the_beast.cost+var.mend_reserve+var.cooldown_reserve|mana>=mana.max))))
   - aspect_of_the_hawk,range_check=none,if=var.aspect_window&config.aspect=0&var.hawk_learned&!var.hawk_active&(!config.mana_recovery|!var.fighting|var.travel_aspect|(action.aspect_of_the_hawk.cost=0|(!var.low_mana&mana>=action.aspect_of_the_hawk.cost+var.mana_budget&(!config.mana_recovery|mana>=action.aspect_of_the_hawk.cost+var.mend_reserve+var.cooldown_reserve|mana>=mana.max))))
   - aspect_of_the_monkey,range_check=none,if=var.aspect_window&!var.monkey_active&(config.aspect=1|(config.aspect=2&!var.beast_learned)|(config.aspect=0&!var.hawk_learned))&(!config.mana_recovery|!var.fighting|var.travel_aspect|(action.aspect_of_the_monkey.cost=0|(!var.low_mana&mana>=action.aspect_of_the_monkey.cost+var.mana_budget&(!config.mana_recovery|mana>=action.aspect_of_the_monkey.cost+var.mend_reserve+var.cooldown_reserve|mana>=mana.max))))

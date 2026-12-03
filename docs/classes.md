@@ -40,6 +40,10 @@ All three specializations include pet management, movement/range checks, Hawk ti
 
 Under **Buffs > Preferred combat aspect**, choose Hawk, Monkey or Beast. With Hawk or Beast selected, Monkey serves as an early-level fallback until you learn the preferred aspect. Any active rank of the preferred aspect satisfies the setting. You can keep Cheetah or Pack active between fights and the profile resumes your combat aspect when it recognizes an engagement.
 
+For automatic travel speed, bind **Aspect of the Cheetah** and enable **Buffs > Use Aspect of the Cheetah out of combat** with aspect maintenance on. It preserves an active Pack and switches to your preferred combat aspect when you engage. The travel option defaults off.
+
+**Disengage** is enabled under **Control** by default. Bind the learned spell. In combat, your pet must be alive and your selected hostile NPC must be in melee range with threat showing that you are tanking it. WoW Forever’s Disengage reduces threat. Turn off the option if you want to keep aggro yourself.
+
 In **Alterac Valley** or another battleground, select a living, attackable enemy player. Once both of you are in combat, the profile can use eligible single-target shots. Pet Attack waits four seconds between requests and Auto Shot waits two seconds between startup requests. This gives other shots time to fire while the pet is travelling or an attack confirmation is missing.
 
 Use `KaptinForeverHunterBindings` 1.0.3. Bind **Pet Attack**, ordinary **Auto Shot**, **Auto Shot @stop_attack** and learned spells. Optional combat retargeting also needs **Target Enemy** and **Auto Shot @retarget_stop**.

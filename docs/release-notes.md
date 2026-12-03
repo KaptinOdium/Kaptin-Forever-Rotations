@@ -1,4 +1,6 @@
-# Collection 2026.11.26
+# Collection 2026.12.03
+
+Hunter 1.0.13 adds melee Disengage with a living pet and optional out-of-combat Aspect of the Cheetah for all three specializations. Update the three Hunter profiles, reload them in Simia and bind the learned spells. See the [Hunter settings](classes.md#hunter) or [download the Hunter update](https://github.com/KaptinOdium/Kaptin-Forever-Rotations/raw/refs/heads/main/downloads/Kaptin-Forever-Hunter-1.0.13-Update.zip).
 
 Hunter 1.0.12 fixes repeated switches between Aspect of the Monkey and Aspect of the Hawk after learning Cheetah. All three Hunter profiles recognize learned and active ranks of the preferred combat aspect. To update from 1.0.11, replace the three Hunter YAMLs and reload the rotation list. Your existing bindings and companion 1.0.3 work with this update.
 
